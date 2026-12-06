@@ -1,6 +1,6 @@
 {
   "name": "dynatrace-desktop-application",
-  "version": "1.3.9",
+  "version": "1.3.10",
   "description": "dynatrace desktop application's site addon to support local files and folders",
   "main": "dist/index.js",
   "scripts": {
@@ -101,7 +101,7 @@
     "@types/url-assembler": "^2.1.2",
     "aws-lambda": "^1.0.5",
     "copyfiles": "^2.3.0",
-    "cross-env": "^5.2.0",
+    "cross-env": "^7.0.3",
     "electron": "45.1.0",
     "electron-builder": "26.15.3",
     "graphql-middleware": "6.1.28",
@@ -147,6 +147,7 @@
     "js-yaml": "^4.3.0",
     "fast-uri": "^3.1.5",
     "proxy-addr": "^2.0.8",
-    "@graphql-tools/utils": "^12.0.2"
+    "@graphql-tools/utils": "^12.0.2",
+    "cross-spawn": "^7.1.1"
   }
 }
