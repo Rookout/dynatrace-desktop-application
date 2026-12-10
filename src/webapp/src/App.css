@@ -87,6 +87,7 @@ div, span {
 #checkboxes-group {
   margin-left: 20px;
   margin-bottom: 8px;
+  align-items: center;
 }
 
 
@@ -98,6 +99,7 @@ div, span {
 
 #footer-container p {
   color: #F0F0F5;
+  margin: 0;
 }
 
 div::-webkit-scrollbar-track, span::-webkit-scrollbar-track, code::-webkit-scrollbar-track {
