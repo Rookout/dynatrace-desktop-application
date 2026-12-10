@@ -61,6 +61,7 @@ ipcRenderer.on("main-window-id", async (e: IpcRendererEvent, firstTimeLaunch: bo
             onAddRepoRequest,
             onRemoveRepoRequest
         });
+        ipcRenderer.send("server-started");
     } catch (err) {
         console.error(err);
         notify("Failed to start local server", { metaData: { err }});

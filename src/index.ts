@@ -8,7 +8,7 @@ import fetch from "node-fetch";
 import * as path from "path";
 import {SemVer} from "semver";
 import {v4 as uuidv4} from "uuid";
-import {deeplinkHandler, initDeeplinks} from "./deeplinks";
+import {deeplinkHandler, initDeeplinks, showRunningNoticeIfManualStart} from "./deeplinks";
 import {Logger, notify} from "./exceptionManager";
 import {ExplorookStore} from "./explorook-store";
 
@@ -63,12 +63,6 @@ async function linuxAutoLaunchPatch() {
   await enableAutoLaunch();
 }
 
-async function firstTimeAutoLaunch() {
-  if (!firstTimeLaunch) return;
-  if (await isReadonlyVolume()) return;
-  await enableAutoLaunch();
-}
-
 async function enableAutoLaunch() {
   try {
     const isEnabled = await al.isEnabled();
@@ -105,8 +99,10 @@ function registerIpc() {
   }
   al = createAutoLaunch(alConfig);
   linuxAutoLaunchPatch();
-  firstTimeAutoLaunch();
+  // autostart is opt-in (checkbox only): never enable it automatically on first launch
   ipcMain.on("hidden", displayWindowHiddenNotification);
+  // show the "now running" notice only once the local server is listening
+  ipcMain.once("server-started", () => showRunningNoticeIfManualStart(app));
   ipcMain.on("start-server-error", (e: IpcMainEvent, err: any) => {
     displayNotification("Rookout Desktop App", `App failed to start local server: ${err}`);
   });
