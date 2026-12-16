@@ -1,6 +1,10 @@
 {
   "name": "dynatrace-desktop-application",
   "version": "1.3.11",
+  "releasePlatforms": {
+    "version": "1.3.11",
+    "platforms": ["mac", "win", "linux"]
+  },
   "description": "dynatrace desktop application's site addon to support local files and folders",
   "main": "dist/index.js",
   "scripts": {
@@ -10,7 +14,7 @@
     "package-windows": "electron-builder --win",
     "build-headless": "tsc -p tsconfig.headless.json",
     "dist": "electron-builder",
-    "build-packages-all-distributions": "cross-env ELECTRON_BUILDER_ALLOW_UNRESOLVED_DEPENDENCIES=true electron-builder --mac --win --linux --arm64 --x64 -p always",
+    "build-packages-all-distributions": "bash ci/build-packages.sh",
     "lint": "tslint -c tslint.json -p tsconfig.json",
     "start": "cross-env development=1 yarn run build && cross-env development=1 electron .",
     "start-headless": "yarn run build-headless && node ./dist/headless.js -p=44512",
