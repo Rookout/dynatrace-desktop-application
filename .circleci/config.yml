@@ -26,6 +26,12 @@ jobs:
       - run:
           name: Install Wine
           command: |
+            # wine is only needed to sign windows executables, see "releasePlatforms" in package.json
+            RELEASE_PLATFORMS="$(node ci/release-platforms.mjs list)"
+            case " ${RELEASE_PLATFORMS} " in
+              *" win "*) ;;
+              *) echo "Windows is not released for this version - skipping Wine"; exit 0 ;;
+            esac
             # wine is required to sign windows executables
             # homebrew/cask's wine-stable was disabled, so install a pinned, checksum-verified build
             # from https://github.com/Gcenx/macOS_Wine_builds. To upgrade, bump both values below.
@@ -103,6 +109,9 @@ jobs:
       - run:
           name: Validate version has no release yet
           command: sh ./validate_version.sh
+      - run:
+          name: Validate release platforms are declared for this version
+          command: node ci/release-platforms.mjs validate
 workflows:
   version: 2
   publish-pipeline:
